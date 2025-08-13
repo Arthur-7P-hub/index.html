@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Charset, viewport, and IE compatibility -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+
+  <!-- SEO basics -->
+  <title>Accessible & SEO‑Friendly HTML5 Template</title>
+  <meta name="description" content="A single‑file HTML5 template demonstrating semantic structure, proper heading hierarchy, accessibility enhancements, and SEO‑friendly metadata." />
+  <link rel="canonical" href="/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Social (Open Graph & Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Accessible & SEO‑Friendly HTML5 Template" />
+  <meta property="og:description" content="Semantic HTML5 + Accessibility + SEO in one clean starter file." />
+  <meta property="og:url" content="/" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons (replace with your own) -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Structured data (JSON‑LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Accessible & SEO‑Friendly HTML5 Template",
+    "url": "https://example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://example.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Minimal styles for focus and layout demo (not required) -->
+  <style>
+    :root { --max: 72rem; }
+    html { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: inherit; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; color: #111; }
+    a { text-decoration: none; }
+    a:focus, button:focus, input:focus, textarea:focus, select:focus { outline: 3px solid #0b5fff; outline-offset: 2px; }
+    header, main, footer { width: min(100%, var(--max)); margin-inline: auto; padding: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    nav[aria-label="Primary"] ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero { padding: 2rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9rem; color: #444; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: .5rem; }
+    th { text-align: left; background: #f6f6f6; }
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { position: static; width: auto; height: auto; padding: .5rem 1rem; background: #0b5fff; color: white; border-radius: .25rem; }
+    footer { border-top: 1px solid #eee; color: #333; }
+  </style>
+</head>
+<body>
+  <!-- Skip link helps keyboard users jump directly to main content -->
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <!-- Site header with primary navigation -->
+  <header role="banner">
+    <div class="topbar">
+      <p class="site-name" aria-label="Site name"><strong>Semantic Starter</strong></p>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#content" aria-current="page">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Breadcrumbs give context and improve SEO with structured nav -->
+    <nav aria-label="Breadcrumb">
+      <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:flex; gap:.5rem; list-style:none; padding:0; margin:.5rem 0 0;">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+          <meta itemprop="position" content="1" />
+        </li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- Main landmark contains one H1 followed by logical H2/H3 hierarchy -->
+  <main id="content" tabindex="-1">
+    <article itemscope itemtype="https://schema.org/Article">
+      <header class="hero">
+        <h1 itemprop="headline">Accessible & SEO‑Friendly HTML5 Template</h1>
+        <p itemprop="description">Use this single file as a reference for semantic structure, headings, accessibility patterns, and search‑optimized metadata.</p>
+      </header>
+
+      <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Key Features</h2>
+        <div class="grid">
+          <section aria-labelledby="semantics">
+            <h3 id="semantics">Semantic Structure</h3>
+            <p>Uses <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> to convey meaning to assistive tech and crawlers.</p>
+          </section>
+          <section aria-labelledby="a11y">
+            <h3 id="a11y">Accessibility Enhancements</h3>
+            <ul>
+              <li>Skip link for keyboard users</li>
+              <li>Clear heading hierarchy (one H1, then H2/H3)</li>
+              <li>Labels for form fields; <code>aria-describedby</code> for help text</li>
+              <li>Descriptive <code>alt</code> text on images and table captions</li>
+            </ul>
+          </section>
+          <section aria-labelledby="seo">
+            <h3 id="seo">SEO‑Friendly Content</h3>
+            <ul>
+              <li>Concise, meaningful <code>&lt;title&gt;</code> and <code>meta description</code></li>
+              <li>Canonical URL and Open Graph/Twitter tags</li>
+              <li>JSON‑LD structured data</li>
+              <li>Descriptive link text (no “click here”)</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Examples</h2>
+
+        <figure>
+          <img src="/placeholder-800x400.jpg" alt="Screenshot of a clean, readable web page with clear headings and ample spacing." width="800" height="400" />
+          <figcaption>An example hero image with meaningful alternative text and caption.</figcaption>
+        </figure>
+
+        <h3>Accessible Data Table</h3>
+        <p>The table below includes a caption and scoped headers for screen readers.</p>
+        <table>
+          <caption>Feature Comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Included</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Semantic Elements</th>
+              <td>Yes</td>
+              <td>Header, Nav, Main, Article, Section, Aside, Footer</td>
+            </tr>
+            <tr>
+              <th scope="row">SEO Metadata</th>
+              <td>Yes</td>
+              <td>Title, Description, Canonical, OG/Twitter, JSON‑LD</td>
+            </tr>
+            <tr>
+              <th scope="row">Accessibility</th>
+              <td>Yes</td>
+              <td>Skip link, labels, headings, focus styles</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="faq">FAQ (using <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>)</h3>
+        <details>
+          <summary>Why use semantic HTML?</summary>
+          <p>It improves accessibility, SEO, and maintainability by conveying meaning beyond visual presentation.</p>
+        </details>
+        <details>
+          <summary>Is this template production‑ready?</summary>
+          <p>It’s a solid starting point. Swap placeholder assets/URLs and adjust metadata for your site.</p>
+        </details>
+      </section>
+
+      <aside aria-labelledby="aside-title">
+        <h2 id="aside-title">Related Resources</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML: MDN Web Docs</a></li>
+          <li><a href="https://web.dev/learn/accessibility/" target="_blank" rel="noopener noreferrer">Learn Accessibility</a></li>
+          <li><a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Google Search Central</a></li>
+        </ul>
+      </aside>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <form action="/" method="post" aria-describedby="contact-help">
+          <p id="contact-help">Fields marked with <abbr title="required" aria-label="required">*</abbr> are required.</p>
+
+          <div>
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+
+          <div>
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="general">General</option>
+              <option value="a11y">Accessibility</option>
+              <option value="seo">SEO</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Newsletter</legend>
+            <div>
+              <input type="checkbox" id="subscribe" name="subscribe" />
+              <label for="subscribe">Subscribe me to updates</label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+          </div>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <address>
+      <p><strong>Semantic Starter</strong> · Nairobi, KE · <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </address>
+    <p>&copy; <span id="year">2025</span> All rights reserved.</p>
+  </footer>
+
+  <!-- Small enhancement: set current year without blocking rendering -->
+  <script>
+    (function(){
+      var y = new Date().getFullYear();
+      var el = document.getElementById('year');
+      if (el) el.textContent = y;
+    })();
+  </script>
+</body>
+</html>
